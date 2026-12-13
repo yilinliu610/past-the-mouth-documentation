@@ -35,7 +35,6 @@ nav a, .controls button, footer a {white-space: nowrap; padding: 8px 0}
   grid-template-columns: 1fr 1.04fr;
   grid-template-rows: auto 1fr;
   column-gap: var(--gap);
-  min-height: min(820px, 100svh - var(--height) - 24px);
   padding-bottom: clamp(70px, 8vw, 160px);
 }
 .title {padding-top: clamp(3px, 1.45vw, 28px); align-self: start}
@@ -58,8 +57,7 @@ h1 {
 p {font-size: clamp(1rem, 1.22vw, 1.58rem); letter-spacing: -.017em; line-height: 1.37; text-wrap: pretty}
 p+p, h3+p {margin-top: 1.22em}
 .film {grid-area: 1 / 2 / 3 / 3; align-self: stretch; display: flex; flex-direction: column}
-.screen {position: relative; width: 100%; min-height: max(44.5vw, 100svh - var(--height) - 62px); flex: 1; background: #302f3c}
-@media (min-width: 2000px) { .screen {min-height: 1150px} }
+.screen {position: relative; width: 100%; flex: 1; background: #302f3c}
 video {position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 44%; cursor: pointer}
 video:fullscreen {object-fit: contain; background: black}
 .controls {padding: 4px 0 0; gap: clamp(16px, 1.4vw, 35px); font-size: clamp(.875rem, 1vw, 1.15rem); letter-spacing: -.015em; font-variant-numeric: tabular-nums}
@@ -103,8 +101,14 @@ html:has(dialog[open]) {overflow:hidden}
   a:hover,button:hover {color: var(--blue)}
   .read:hover {color: var(--ink)}
 }
+@media (min-width: 1051px) {
+  .opening {grid-template-columns: 1fr 31%}
+  .concept {max-width: 57%}
+  .film {align-self: start}
+  .screen {flex: none; aspect-ratio: 1134 / 1610}
+  .controls {gap: clamp(10px, 1vw, 24px)}
+}
 @media (max-width: 1050px) {
-  .opening {min-height: auto}
   .screen {min-height: clamp(54vw, 100svh - 140px, 66vw)}
   .concept {max-width: 93%; padding: 48px 0 39px}
   .description {grid-template-columns: 1.1fr 1fr; gap: 26px 6vw}
