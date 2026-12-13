@@ -59,7 +59,6 @@ p+p, h3+p {margin-top: 1.22em}
 .film {grid-area: 1 / 2 / 3 / 3; align-self: stretch; display: flex; flex-direction: column}
 .screen {position: relative; width: 100%; flex: 1; background: #302f3c}
 video {position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 44%; cursor: pointer}
-video:fullscreen {object-fit: contain; background: black}
 .controls {padding: 4px 0 0; gap: clamp(16px, 1.4vw, 35px); font-size: clamp(.875rem, 1vw, 1.15rem); letter-spacing: -.015em; font-variant-numeric: tabular-nums}
 .controls .play {width: 2.9em; text-align: left}
 .controls .sound {width: 4.7em; text-align: left}

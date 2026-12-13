@@ -36,7 +36,6 @@ const film = document.querySelector('#film');
 const controls = document.querySelector('.controls');
 const play = controls.querySelector('.play');
 const sound = controls.querySelector('.sound');
-const expand = controls.querySelector('.expand');
 const seek = controls.querySelector('input');
 const duration = controls.querySelector('.duration');
 
@@ -72,18 +71,6 @@ sound.addEventListener('click', () => {
   if (film.paused && !film.muted) toggleFilm();
 });
 seek.addEventListener('input', () => {film.currentTime = Number(seek.value)});
-expand.hidden = !film.requestFullscreen && !film.webkitEnterFullscreen;
-expand.addEventListener('click', async () => {
-  try {
-    if (film.requestFullscreen) await film.requestFullscreen();
-    else film.webkitEnterFullscreen();
-  } catch {
-    showNativePlayer();
-  }
-});
-document.addEventListener('fullscreenchange', () => {
-  film.controls = document.fullscreenElement === film;
-});
 updateFilm();
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   film.play().catch(updateFilm);
