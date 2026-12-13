@@ -1,0 +1,148 @@
+:root {
+  --paper: #fafaf9;
+  --ink: #131313;
+  --blue: #193dee;
+  --gap: clamp(18px, 2.1vw, 44px);
+  --margin: clamp(22px, 3.1vw, 80px);
+  --line: #c5c5c2;
+  --height: clamp(76px, 6.4vw, 116px);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+* {box-sizing: border-box}
+body {max-width: 2240px; margin: auto; padding: 0 var(--margin)}
+button, input {font: inherit; color: inherit; cursor: pointer}
+button {padding: 0; border: 0; background: none}
+button, a {-webkit-tap-highlight-color: transparent}
+a {color: inherit; text-decoration: none}
+button:focus-visible, a:focus-visible, input:focus-visible {outline: 2px solid var(--blue); outline-offset: 5px}
+::selection {background: #c4d0ff; color: var(--ink)}
+[hidden] {display: none !important}
+p, h1, h2, h3, figure {margin: 0; font-weight: 400}
+img, video {display: block; width: 100%; height: auto}
+.mast, footer, nav, .controls, .modal-nav {display: flex; align-items: center}
+.mast, footer {justify-content: space-between; font-size: clamp(1rem, 1.18vw, 1.4rem); letter-spacing: -.025em}
+.mast {height: var(--height); position: relative}
+.author {font-size: 1.25em; font-weight: 500; letter-spacing: -.04em}
+.mobile-course {display: none}
+nav {position: absolute; left: 50%; transform: translateX(-50%); gap: clamp(20px, 2.4vw, 65px)}
+nav a, .controls button, footer a {white-space: nowrap; padding: 8px 0}
+.opening {
+  display: grid;
+  grid-template-columns: 1fr 1.04fr;
+  grid-template-rows: auto 1fr;
+  column-gap: var(--gap);
+  min-height: min(820px, 100svh - var(--height) - 24px);
+  padding-bottom: clamp(70px, 8vw, 160px);
+}
+.title {padding-top: clamp(3px, 1.45vw, 28px); align-self: start}
+h1 {
+  font-size: min(11.1vw, 248px);
+  line-height: .86;
+  letter-spacing: -.065em;
+  margin-left: -.057em;
+  white-space: nowrap;
+}
+.culture {display: inline-block; width: 1.18em; height: .925em; margin-left: .095em; vertical-align: -.067em}
+.concept {align-self: end; max-width: 83%; padding: 72px 0 45px}
+.lead {
+  font-size: clamp(1.5rem, 2.08vw, 2.85rem);
+  line-height: 1.13;
+  letter-spacing: -.039em;
+  text-wrap: pretty;
+}
+.credits {font-size: clamp(1.25rem, 1.9vw, 2.6rem); line-height: 1.16; letter-spacing: -.033em}
+p {font-size: clamp(1rem, 1.22vw, 1.58rem); letter-spacing: -.017em; line-height: 1.37; text-wrap: pretty}
+p+p, h3+p {margin-top: 1.22em}
+.film {grid-area: 1 / 2 / 3 / 3; align-self: stretch; display: flex; flex-direction: column}
+.screen {position: relative; width: 100%; min-height: max(44.5vw, 100svh - var(--height) - 62px); flex: 1; background: #302f3c}
+@media (min-width: 2000px) { .screen {min-height: 1150px} }
+video {position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 44%; cursor: pointer}
+video:fullscreen {object-fit: contain; background: black}
+.controls {padding: 4px 0 0; gap: clamp(16px, 1.4vw, 35px); font-size: clamp(.875rem, 1vw, 1.15rem); letter-spacing: -.015em; font-variant-numeric: tabular-nums}
+.controls .play {width: 2.9em; text-align: left}
+.controls .sound {width: 4.7em; text-align: left}
+.controls input {flex: 1; min-width: 30px; height: 26px; margin: 0; appearance: none; background: linear-gradient(to right, var(--ink) var(--position,0%),var(--line) var(--position,0%)) center/100% 2px no-repeat}
+input::-webkit-slider-thumb {appearance: none; width: 2px; height: 11px; background: var(--ink); border: 0}
+input::-moz-range-thumb {width: 2px; height: 11px; background: var(--ink); border: 0; border-radius: 0}
+.project {border-top: 1px solid var(--line); padding: clamp(28px, 3.1vw, 65px) 0 clamp(80px, 10vw, 220px)}
+.description {display: grid; grid-template-columns: 3fr 5.1fr 3.9fr; gap: var(--gap); align-items: start; margin-bottom: clamp(40px, 4.6vw, 100px)}
+h2 {font-size: clamp(2.3rem, 4vw, 6rem); letter-spacing: -.055em; line-height: .99; margin: -.055em 0 0 -.04em}
+.writing {padding-right: 2.3vw}
+.details h3, .read {font-size: clamp(1rem,1.22vw,1.5rem); letter-spacing: -.025em}
+.details h3 {font-weight: 500; margin-bottom: .65em}
+.details p {font-size: clamp(1rem,1.13vw,1.4rem); margin-top: 0; line-height: 1.4}
+.details p+p {margin-top: .9em}
+.details a, .read {text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .19em}
+.read {display: inline-block; margin-top: 1.6em; color: var(--blue)}
+.gallery, .photographs, .installation-views {display: grid; gap: clamp(16px,1.45vw,30px)}
+.installation-photos {grid-template-columns: minmax(0,1fr); row-gap: clamp(46px,5vw,100px)}
+.photographs {grid-template-columns: repeat(3,1fr)}
+/* Use the two photographs’ original aspect ratios as column weights. */
+.installation-views {grid-template-columns: minmax(0,1.307fr) minmax(0,1fr)}
+.zoom {display: block; width: 100%; cursor: zoom-in}
+.photographs img {aspect-ratio: 4/5; object-fit: cover}
+.gallery figcaption {margin: .75em 0 0; font-size: clamp(.875rem,1.02vw,1.22rem); letter-spacing: -.012em; line-height: 1.25}
+.screenshots {grid-template-columns: repeat(2,1fr); row-gap: clamp(36px,3.6vw,74px)}
+.screenshots img {aspect-ratio: 3/2; background: #111}
+footer {padding: 18px 0 32px; border-top: 1px solid var(--line)}
+dialog {background: var(--paper); color: var(--ink); width: 100%; height: 100%; max-width: 100%; max-height: 100%; border: 0; margin: 0; padding: 0}
+dialog::backdrop {background: var(--paper)}
+html:has(dialog[open]) {overflow:hidden}
+.modal-frame {height: 100%; display: grid; grid-template-rows: 64px minmax(0,1fr) 76px; padding: 0 var(--margin)}
+.close {justify-self: end}
+.modal-frame img {height: 100%; object-fit: contain}
+.modal-nav {gap: 18px; justify-content: space-between}
+.modal-nav span {text-align: center; font-size: .92rem}
+.modal-nav button {flex: 0 0 5rem; padding: 14px 0; text-align: left}
+.modal-nav button:last-child {text-align: right}
+@media (hover: hover) {
+  a:hover,button:hover {color: var(--blue)}
+  .read:hover {color: var(--ink)}
+}
+@media (max-width: 1050px) {
+  .opening {min-height: auto}
+  .screen {min-height: clamp(54vw, 100svh - 140px, 66vw)}
+  .concept {max-width: 93%; padding: 48px 0 39px}
+  .description {grid-template-columns: 1.1fr 1fr; gap: 26px 6vw}
+  .description > :first-child {grid-column: 1/-1}
+  .writing {padding: 0}
+  .read {margin-top: .8em}
+}
+@media (max-width: 740px) {
+  :root {--margin: clamp(16px, 4.7vw, 32px); --height: 64px}
+  .mast {font-size: .96rem}
+  nav {position: static; transform: none}
+  .course {display: none}
+  .mobile-course {display: inline}
+  footer {font-size: .87rem}
+  .opening, .description, .screenshots {display: flex; flex-direction: column}
+  .title {padding: 18px 0 32px}
+  h1 {font-size: 22.3vw}
+  .film {order: 2}
+  .screen {min-height: auto; aspect-ratio: 4/5}
+  .concept {order: 3; padding: 38px 0 0; max-width: none}
+  .controls {gap: 13px}
+  .description {gap: 30px}
+  h2 {font-size: 2.9rem}
+  .photographs {grid-template-columns: 1fr 1fr; gap: 30px 12px}
+  .photographs figure:last-child {grid-column: 1/-1}
+  .gallery figcaption {font-size: .84rem}
+  .photographs figure:last-child img {aspect-ratio: auto}
+  .installation-views {grid-template-columns: 1fr; gap: 30px}
+  .modal-nav {gap: 4px}
+  .modal-nav span {font-size: .8rem}
+  .modal-nav button {flex-basis: 4.3rem; font-size: .9rem}
+  .modal-frame {grid-template-rows: 60px minmax(0,1fr) 88px}
+}
+@media (prefers-reduced-motion:no-preference) {html {scroll-behavior:smooth}}
+@media print {
+  .mast nav, .controls, footer a, dialog {display: none !important}
+  .opening {min-height: auto}
+  .screen {min-height: 55vw}
+  .project {break-before:page}
+  .gallery figure {break-inside: avoid}
+}

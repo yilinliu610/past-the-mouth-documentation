@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf9">
+  <title>Past the Mouth — Yilin Liu</title>
+  <meta name="description" content="A small optical installation and an interactive essay by Yilin Liu on fermentation, bodily memory and the archive. Archive Seminar, 2026.">
+  <link rel="stylesheet" href="page.css">
+  <script defer src="page.js"></script>
+</head>
+<body id="top">
+  <header class="mast">
+    <span class="author">Yilin Liu</span>
+    <nav aria-label="Project">
+      <a href="#installation">Installation</a>
+      <a href="#essay">Web essay</a>
+    </nav>
+    <span class="course">Archive Seminar, Fall 2026</span>
+  </header>
+  <main>
+    <section class="opening" aria-labelledby="title">
+      <div class="title">
+        <h1 id="title">Past the<br>Mouth<canvas class="culture" width="600" height="470" aria-hidden="true"></canvas></h1>
+      </div>
+      <div class="concept">
+        <p class="credits">Yilin Liu, 2026<br>Interactive Installation + Essay<br>Faculty advisor · Mark Olson</p>
+        <p>This installation and web essay revisit <i>A Million Micro Plateaus</i>, my 2023 study of yogurt and kimchi in my family’s kitchens. Together they ask how a body and its microbes might form a living archive.</p>
+      </div>
+      <figure class="film">
+        <div class="screen">
+          <video id="film" muted loop playsinline controls preload="metadata" poster="media/poster.jpg" aria-label="Installation demonstration. The culture moves inside a glass cube as a finger approaches and a hand touches the base." src="media/installation.mp4"></video>
+        </div>
+        <figcaption class="controls" hidden>
+          <button type="button" class="play">Play</button>
+          <input aria-label="Video position" type="range" min="0" max="10" value="0" step="0.01">
+          <span class="duration">0:10</span>
+          <button type="button" class="sound">Sound off</button>
+          <button type="button" class="expand">Full screen</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="installation" class="project" aria-labelledby="installation-title">
+      <div class="description">
+        <h2 id="installation-title">Installation</h2>
+        <div class="writing">
+          <p class="lead">A virtual pet in the form of a probiotic culture. The culture responds to the warmth of a hand and the vibration of a tap.</p>
+          <p>I borrowed the intimacy of a Tamagotchi. Simply holding the object changes the conditions in which the culture moves. I think of the shifting pattern as an archive of contact.</p>
+        </div>
+        <div class="details">
+          <h3>Construction</h3>
+          <p>An Arduino Nano ESP32 reads a temperature sensor and a vibration sensor and drives a small TFT display. The display lies flat beneath a beam splitter cube. Its angled, partially reflective surface makes the moving image appear suspended inside the cube, a Pepper’s Ghost illusion.</p>
+          <p><a href="https://github.com/xanderchinxyz/OpenGhost" target="_blank" rel="noopener noreferrer">OpenGhost</a> by xanderchinxyz was the inspiration and technical reference for the optical design.</p>
+        </div>
+      </div>
+      <div class="gallery installation-photos" role="group" aria-label="Installation photographs">
+        <div class="photographs" role="group" aria-label="Process photographs">
+          <figure>
+            <button class="zoom" type="button" aria-label="Enlarge circuit photograph"><img src="media/circuit.jpg" alt="The Arduino Nano ESP32 and jumper wires on a breadboard held in one hand." width="1230" height="1640" loading="lazy"></button>
+            <figcaption>Sensor wiring on the breadboard</figcaption>
+          </figure>
+          <figure>
+            <button class="zoom" type="button" aria-label="Enlarge Test 1"><img src="media/optics.jpg" alt="A handheld test with blue chains reflected above the exposed screen and its ribbon cable." width="1230" height="1640" loading="lazy"></button>
+            <figcaption>Test 1</figcaption>
+          </figure>
+          <figure>
+            <button class="zoom" type="button" aria-label="Enlarge Test 2"><img src="media/handheld.png" alt="A hand holds the beam splitter above the exposed display. The culture appears to float in front of the breadboard." width="870" height="1080" loading="lazy"></button>
+            <figcaption>Test 2</figcaption>
+          </figure>
+        </div>
+        <div class="installation-views" role="group" aria-label="Finished installation">
+          <figure>
+            <button class="zoom" type="button" aria-label="Enlarge front view"><img src="media/installation-front.jpg" alt="The illuminated culture fills the face of the cube and reflects along its base." width="1138" height="1225" loading="lazy"></button>
+            <figcaption>Installation, front view</figcaption>
+          </figure>
+          <figure>
+            <button class="zoom" type="button" aria-label="Enlarge oblique view"><img src="media/installation-angle.jpg" alt="The cube seen at an angle, with the suspended culture reflected in the top and bottom surfaces." width="1320" height="1857" loading="lazy"></button>
+            <figcaption>Installation, oblique view</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="essay" class="project" aria-labelledby="essay-title">
+      <div class="description">
+        <div>
+          <h2 id="essay-title">Web essay</h2>
+          <a class="read" href="https://yilinliu610.github.io/past-the-mouth/" target="_blank" rel="noopener noreferrer">Read the essay</a>
+        </div>
+        <div class="writing">
+          <h3 class="lead"><i>Past the Mouth</i><br>Starter, Incorporation, and the Archive That Is Eaten</h3>
+          <p>Readers can switch between two slides, yogurt and kimchi. As they scroll, the microscope brings different parts of my 2023 archive into view, from a grid of my grandmother’s gestures to an enlarged section of cabbage tissue.</p>
+        </div>
+        <div class="details">
+          <h3>Abstract</h3>
+          <p>My father carries a spoonful of yogurt from one batch to the next. My grandmother makes kimchi by judging the conditions anew each time. What passes on when someone eats the result? Drawing on Bernard Stiegler’s account of technical memory and Maurizio Meloni’s writing on biology as memory, I ask how an encounter can continue to shape a body after its source becomes difficult to identify.</p>
+        </div>
+      </div>
+      <div class="screenshots gallery" aria-label="Screenshots from the web essay">
+        <figure>
+          <button class="zoom" type="button" aria-label="Enlarge essay opening"><img src="media/essay-cover.jpg" width="1440" height="960" loading="lazy" alt="Past the Mouth opens on a circular microscopy field with yogurt selected."></button>
+          <figcaption>Opening view, yogurt slide</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom" type="button" aria-label="Enlarge footage view"><img src="media/essay-record.jpg" width="1440" height="960" loading="lazy" alt="The first essay section alongside a mosaic of stills showing kimchi preparation."></button>
+          <figcaption>Where the Record Stops</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom" type="button" aria-label="Enlarge kimchi slide"><img src="media/essay-kimchi.jpg" width="1440" height="960" loading="lazy" alt="What a Starter Keeps with the kimchi slide selected on the digital microscope."></button>
+          <figcaption>What a Starter Keeps, kimchi slide</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom" type="button" aria-label="Enlarge incorporation view"><img src="media/essay-body.jpg" width="1440" height="960" loading="lazy" alt="The boundaries of the microscope expand to fill the right side of the essay."></button>
+          <figcaption>What Crosses into a Body</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>Yilin Liu, 2026<span class="mobile-course"> · Archive Seminar</span></span>
+    <a href="#top">Back to top</a>
+  </footer>
+  <dialog aria-label="Image viewer">
+    <div class="modal-frame">
+      <button class="close" type="button" autofocus>Close</button>
+      <img alt="">
+      <div class="modal-nav">
+        <button class="previous" type="button">Previous</button>
+        <span aria-live="polite"></span>
+        <button class="next" type="button">Next</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
